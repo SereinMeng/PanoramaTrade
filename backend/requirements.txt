@@ -1,0 +1,25 @@
+# FastAPI 核心
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+pydantic==2.9.2
+
+# MongoDB
+pymongo==4.8.0
+
+# 数据采集
+requests==2.32.3
+httpx==0.27.2
+
+# Excel 解析 (龙虎榜)
+openpyxl==3.1.5
+pandas==2.2.2
+
+# MySQL 同步 (stock_data_import)
+pymysql==1.1.1
+python-dotenv==1.0.1
+
+# 定时任务
+schedule==1.2.2
+
+# 工具
+python-dateutil==2.9.0
