@@ -4,10 +4,10 @@ import vue from '@vitejs/plugin-vue'
 export default defineConfig({
   plugins: [vue()],
   server: {
-    port: 5173,
+    port: 18888,
     proxy: {
       '/api': {
-        target: 'http://localhost:8008',
+        target: 'http://localhost:18889',
         changeOrigin: true,
       }
     }

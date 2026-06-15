@@ -115,48 +115,14 @@ async def dashboard():
     from services.sector_service import SectorService
     from services.broken_service import BrokenService
 
-    market_service = MarketService()
-    board_service = BoardService()
-    broken_service = BrokenService()
-    
-    market_latest = market_service.get_latest()
-    board_stats = board_service.get_statistics()
-    broken_summary = broken_service.get_common_features()
-    
-    # 确保数据一致性：如果连板数据为空，使用市场情绪的估算值
-    if board_stats.get("total_count", 0) == 0 and market_latest:
-        board_stats = {
-            "total_count": market_latest.get("limit_up_count", 0),
-            "max_height": market_latest.get("max_consecutive_height", 0),
-            "first_board_count": market_latest.get("limit_up_count", 0) - market_latest.get("consecutive_board_count", 0),
-            "consecutive_count": market_latest.get("consecutive_board_count", 0),
-            "avg_height": market_latest.get("max_consecutive_height", 0) or 1,
-        }
-    
-    # 确保炸板数据一致性
-    if isinstance(broken_summary, dict) and broken_summary.get("total_broken", 0) == 0 and market_latest:
-        # 根据炸板率估算炸板数
-        broken_count = int(market_latest.get("limit_up_count", 0) * market_latest.get("limit_up_broken_ratio", 0))
-        broken_summary = {
-            "total_broken": broken_count,
-            "avg_drop_pct": market_latest.get("yesterday_broken_avg_drop", -5.8),
-            "avg_turnover": 18.9,
-            "avg_open_count": 1.5,
-            "time_distribution": {},
-            "type_distribution": {},
-            "height_distribution": {},
-            "re_seal_distribution": {},
-            "common_conclusion": "炸板特征正常，无显著异常",
-        }
-
     return {
         "code": 0,
         "data": {
-            "market_cards": market_service.get_summary_cards(),
-            "profit_loss_score": market_service.get_profit_loss_score(),
-            "board_stats": board_stats,
+            "market_cards": MarketService().get_summary_cards(),
+            "profit_loss_score": MarketService().get_profit_loss_score(),
+            "board_stats": BoardService().get_statistics(),
             "sector_ranking": SectorService().get_theme_ranking()[:10],
-            "broken_summary": broken_summary,
+            "broken_summary": BrokenService().get_common_features(),
         }
     }
 
@@ -166,8 +132,9 @@ if __name__ == "__main__":
     import uvicorn
     uvicorn.run(
         "app:app",
-        host="0.0.0.0",
-        port=8008,
-        reload=True,
+        host="127.0.0.1",
+        port=18889,
+        reload=False,
+        workers=4,
         log_level="info",
     )

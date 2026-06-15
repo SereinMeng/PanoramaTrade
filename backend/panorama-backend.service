@@ -1,0 +1,17 @@
+[Unit]
+Description=Panorama Review Backend Service
+After=network.target mongod.service
+Requires=mongod.service
+
+[Service]
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/panorama-review/backend
+ExecStart=/opt/panorama-review/backend/venv/bin/python app.py
+Restart=always
+RestartSec=5
+Environment=PYTHONPATH=/opt/panorama-review/backend
+Environment=MONGODB_URI=mongodb://localhost:27017/panorama_review
+
+[Install]
+WantedBy=multi-user.target
